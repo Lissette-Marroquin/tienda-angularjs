@@ -63,7 +63,16 @@ app.controller("TiendaController", function ($scope, ProductoService) {
   // Guarda el producto que se eligió para mostrarlo en el modal de detalles
   $scope.verDetalles = function (producto) {
     $scope.productoSeleccionado = producto;
-    // PENDIENTE (José): abrir el modal de detalles, por ejemplo con $("#modalDetalles").modal("show")
+    $("#modalDetalles").modal("show");
+  };
+
+  // Botón "Agregar" del modal de detalles: suma el producto al carrito y cierra el modal
+  $scope.agregarDesdeDetalles = function () {
+    if (!$scope.productoSeleccionado) {
+      return;
+    }
+    $scope.agregarAlCarrito($scope.productoSeleccionado);
+    $("#modalDetalles").modal("hide");
   };
 
   // ---------- Carrito de compras (Josué) ----------
