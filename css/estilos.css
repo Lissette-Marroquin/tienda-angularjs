@@ -197,3 +197,9 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .carousel-item { transition: none; }
 }
+
+/* ---------- Modal de detalles (José) ---------- */
+.detalle-imagen {
+  max-height: 280px;
+  object-fit: contain;
+}
