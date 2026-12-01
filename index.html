@@ -107,10 +107,46 @@
         </div>
       </div>
     </div>
+
+    <!-- Mensaje cuando ningún producto coincide con la categoría o la búsqueda -->
+    <div class="alert alert-warning text-center" ng-show="!cargando && !error && (productos | filter:filtroPorCategoria | filter:{title: busqueda}).length === 0">
+      No se encontraron productos.
+    </div>
   </main>
 
   <!-- ===== MODALES ===== -->
-  <!-- PENDIENTE (José): modal de detalles del producto con botones Agregar y Cancelar -->
+  <!-- ===== MODAL DE DETALLES DEL PRODUCTO (José) ===== -->
+  <div class="modal fade" id="modalDetalles" tabindex="-1" role="dialog" aria-labelledby="tituloDetalles" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="tituloDetalles">{{ productoSeleccionado.title }}</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-5 text-center mb-3">
+              <img ng-src="{{ productoSeleccionado.image }}" class="img-fluid detalle-imagen" alt="{{ productoSeleccionado.title }}">
+            </div>
+            <div class="col-md-7">
+              <p class="categoria mb-2">{{ productoSeleccionado.category }}</p>
+              <p>{{ productoSeleccionado.description }}</p>
+              <p class="mb-1" ng-if="productoSeleccionado.rating">
+                Calificación: {{ productoSeleccionado.rating.rate }} / 5 ({{ productoSeleccionado.rating.count }} opiniones)
+              </p>
+              <p class="precio h4">{{ productoSeleccionado.price | currency:"$" }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" ng-click="agregarDesdeDetalles()">Agregar</button>
+        </div>
+      </div>
+    </div>
+  </div>
   
   <!-- ===== MODAL DEL CARRITO (JOSUÉ) ===== -->
 
